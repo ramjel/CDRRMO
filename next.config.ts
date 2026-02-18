@@ -1,10 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Enable static export for Electron
-  output: "export",
+  // Do NOT use output: "export" for dynamic routes (SSR pages)  // output: "export",
 
-  // Optimize images
+  reactStrictMode: true,
   images: {
     remotePatterns: [
       {
@@ -15,11 +14,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "**.supabase.in",
       },
-    ],
-  },
-
-  // Enable strict mode in development
-  reactStrictMode: true,
+    ],  },
 };
 
 export default nextConfig;
